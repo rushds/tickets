@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Nav - Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #1e1e1e;
+      color: #cccccc;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .header {
+      margin-bottom: 32px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #858585;
+    }
+
+    .section {
+      background: #252526;
+      border: 1px solid #3e3e42;
+      border-radius: 6px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #3e3e42;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .section-content {
+      padding: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      color: #858585;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      background: #3c3c3c;
+      border: 1px solid #3e3e42;
+      border-radius: 4px;
+      padding: 8px 12px;
+      color: #cccccc;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus {
+      border-color: #007acc;
+    }
+
+    input::placeholder {
+      color: #6a6a6a;
+    }
+
+    .help-text {
+      font-size: 11px;
+      color: #858585;
+      margin-top: 4px;
+    }
+
+    button {
+      background: #0e639c;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 16px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    button:hover:not(:disabled) {
+      background: #1177bb;
+    }
+
+    button:disabled {
+      background: #3e3e42;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    button.secondary {
+      background: #3e3e42;
+    }
+
+    button.secondary:hover {
+      background: #4e4e4e;
+    }
+
+    .shortcut-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .shortcut-item {
+      background: #1e1e1e;
+      border: 1px solid #3e3e42;
+      border-radius: 4px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .shortcut-key {
+      background: #2d2d30;
+      border: 1px solid #3e3e42;
+      border-radius: 3px;
+      padding: 4px 10px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4fc3f7;
+      min-width: 48px;
+      max-width: 100px;
+      text-align: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      position: relative;
+      cursor: help;
+      transition: all 0.2s ease;
+    }
+
+    .shortcut-key:hover {
+      max-width: none;
+      z-index: 10;
+      background: #3d3d40;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .shortcut-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .shortcut-desc {
+      font-size: 14px;
+      color: #cccccc;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .shortcut-url {
+      font-size: 12px;
+      color: #858585;
+      font-family: 'Consolas', 'Monaco', monospace;
+      word-break: break-all;
+    }
+
+    .shortcut-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid #3e3e42;
+      padding: 6px;
+      cursor: pointer;
+      color: #858585;
+      display: flex;
+      align-items: center;
+      border-radius: 3px;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: #3e3e42;
+      color: #cccccc;
+      border-color: #4e4e4e;
+    }
+
+    .icon-btn.edit:hover {
+      background: #2d4a5a;
+      color: #4fc3f7;
+      border-color: #2d4a5a;
+    }
+
+    .icon-btn.delete:hover {
+      background: #5a1d1d;
+      color: #f48771;
+      border-color: #5a1d1d;
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .shortcut-item.highlight {
+      background: #5a1d1d;
+      border-color: #8b2d2d;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #858585;
+      font-size: 13px;
+    }
+
+    .success-message {
+      background: #1a3d1a;
+      border: 1px solid #2d5a2d;
+      color: #90ee90;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      pointer-events: none;
+      min-width: 300px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .success-message.visible {
+      opacity: 1;
+    }
+
+    .error-message {
+      background: #5a1d1d;
+      border: 1px solid #8b2d2d;
+      color: #f48771;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      pointer-events: none;
+      min-width: 300px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .error-message.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>Quick Nav Settings</h1>
+      <p>Manage your custom navigation shortcuts</p>
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="success-message">
+      Shortcut saved successfully!
+    </div>
+
+    <!-- Error Message -->
+    <div id="errorMessage" class="error-message">
+      A shortcut with this key already exists. Please delete it first or use a different key.
+    </div>
+
+    <!-- Add Shortcut Section -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title" id="formTitle">Add New Shortcut</div>
+      </div>
+      <div class="section-content">
+        <div class="form-group">
+          <label class="form-label">Shortcut Key</label>
+          <input type="text" id="newKey" placeholder="e.g., gh">
+          <p class="help-text">A short key to trigger this shortcut</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <input type="text" id="newDesc" placeholder="e.g., GitHub Repository">
+          <p class="help-text">A friendly name to describe this shortcut</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label">URL Template</label>
+          <input type="text" id="newUrl" placeholder="https://github.com/{user}/{repo}">
+          <p class="help-text">Use {variable} for placeholders that will be filled in when using the shortcut</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button id="addBtn" disabled>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Add Shortcut
+          </button>
+          <button id="cancelBtn" class="secondary" style="display: none;">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Shortcuts Section -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">All Shortcuts</div>
+      </div>
+      <div class="section-content">
+        <div class="shortcut-list" id="allShortcutList">
+          <div class="empty-state">No shortcuts yet. Add your first one above!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Templates -->
+  <template id="shortcut-item-template">
+    <div class="shortcut-item">
+      <div class="shortcut-key"></div>
+      <div class="shortcut-info">
+        <div class="shortcut-desc"></div>
+        <div class="shortcut-url"></div>
+      </div>
+      <div class="shortcut-actions">
+        <button class="icon-btn edit" title="Edit shortcut">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+        </button>
+        <button class="icon-btn delete" title="Delete shortcut">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </template>
+
+  <template id="empty-state-template">
+    <div class="empty-state">No shortcuts yet. Add your first one above!</div>
+  </template>
+
+  <script src="settings.js"></script>
+</body>
+</html>

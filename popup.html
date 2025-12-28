@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Nav</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 420px;
+      background: #1e1e1e;
+      color: #cccccc;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+    }
+
+    .container {
+      padding: 16px;
+    }
+
+    .header {
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 11px;
+      color: #858585;
+    }
+
+    .search-box {
+      background: #252526;
+      border: 1px solid #3e3e42;
+      border-radius: 4px;
+      padding: 8px;
+      margin-bottom: 12px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    input {
+      flex: 1;
+      background: #3c3c3c;
+      border: 1px solid #3e3e42;
+      border-radius: 3px;
+      padding: 6px 8px;
+      color: #cccccc;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #007acc;
+    }
+
+    input::placeholder {
+      color: #6a6a6a;
+    }
+
+    button {
+      background: #0e639c;
+      border: none;
+      border-radius: 3px;
+      padding: 6px 12px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+
+    button:hover:not(:disabled) {
+      background: #1177bb;
+    }
+
+    button:disabled {
+      background: #3e3e42;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    button.icon-only {
+      padding: 6px;
+      background: transparent;
+      border: 1px solid #3e3e42;
+    }
+
+    button.icon-only:hover {
+      background: #3e3e42;
+      border-color: #4e4e4e;
+    }
+
+    .preview {
+      background: #1e1e1e;
+      border: 1px solid #3e3e42;
+      border-radius: 3px;
+      padding: 6px 8px;
+      margin-top: 8px;
+    }
+
+    .preview-label {
+      font-size: 10px;
+      color: #858585;
+      margin-bottom: 3px;
+    }
+
+    .preview-url {
+      font-size: 11px;
+      color: #cccccc;
+      font-family: 'Consolas', 'Monaco', monospace;
+      word-break: break-all;
+    }
+
+    .section {
+      background: #252526;
+      border: 1px solid #3e3e42;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .section-header {
+      padding: 10px 12px;
+      border-bottom: 1px solid #3e3e42;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .section-header:hover {
+      background: #2a2a2b;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .collapse-icon {
+      transition: transform 0.2s;
+    }
+
+    .collapse-icon.collapsed {
+      transform: rotate(-90deg);
+    }
+
+    .section-content {
+      padding: 12px;
+      max-height: 500px;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .section-content.collapsed {
+      max-height: 0;
+      padding: 0 12px;
+      border-bottom: none;
+    }
+
+    .shortcut-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .shortcut-item {
+      background: #1e1e1e;
+      border: 1px solid #3e3e42;
+      border-radius: 3px;
+      padding: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .shortcut-key {
+      background: #2d2d30;
+      border: 1px solid #3e3e42;
+      border-radius: 2px;
+      padding: 2px 6px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #4fc3f7;
+      min-width: 32px;
+      max-width: 80px;
+      text-align: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      position: relative;
+      cursor: help;
+      transition: all 0.2s ease;
+    }
+
+    .shortcut-key:hover {
+      max-width: none;
+      z-index: 10;
+      background: #3d3d40;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .shortcut-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .shortcut-desc {
+      font-size: 12px;
+      color: #cccccc;
+      margin-bottom: 2px;
+    }
+
+    .shortcut-url {
+      font-size: 10px;
+      color: #858585;
+      font-family: 'Consolas', 'Monaco', monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .help-box {
+      background: #252526;
+      border: 1px solid #3e3e42;
+      border-radius: 4px;
+      padding: 10px;
+    }
+
+    .help-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .help-list {
+      list-style: none;
+      font-size: 11px;
+      color: #858585;
+    }
+
+    .help-list li {
+      margin-bottom: 4px;
+      padding-left: 8px;
+    }
+
+    .help-list code {
+      background: #1e1e1e;
+      padding: 1px 4px;
+      border-radius: 2px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      color: #cccccc;
+    }
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>Quick Nav</h1>
+      <p>Navigate faster with shortcuts</p>
+    </div>
+
+    <!-- Search Box -->
+    <div class="search-box">
+      <div class="input-group">
+        <input type="text" id="searchInput" placeholder="Type a shortcut..." autofocus>
+        <button id="goBtn" disabled>
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+          Go
+        </button>
+        <button class="icon-only" id="settingsBtn">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </button>
+      </div>
+      <div id="preview" class="preview hidden">
+        <div class="preview-label">Will navigate to:</div>
+        <div class="preview-url" id="previewUrl"></div>
+      </div>
+    </div>
+
+    <!-- Shortcuts List -->
+    <div class="section">
+      <div class="section-header" id="shortcutsHeader">
+        <div class="section-title">
+          <svg class="collapse-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+          Shortcuts
+        </div>
+      </div>
+      <div class="section-content" id="shortcutsContent">
+        <div class="shortcut-list" id="shortcutList"></div>
+      </div>
+    </div>
+
+    <div class="help-box">
+      <div class="help-title">Tips</div>
+      <ul class="help-list">
+        <li>Single variable: <code>gh myrepo</code></li>
+        <li>Multiple variables: <code>gh google claude</code></li>
+        <li>Press Enter to navigate</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
